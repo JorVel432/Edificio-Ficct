@@ -1,0 +1,45 @@
+﻿PROYECTO: EvacuacionesClase
+ESCENA PRINCIPAL: C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scenes\Escenario.unity
+EJECUTABLE WINDOWS (salida de compilación): C:\Users\lenovo\Desktop\EvacuacionesClase\Builds\EvacuacionesFICCT\EvacuacionesFICCT.exe
+NOTA: Para ejecutar o copiar el juego, conserva completa la carpeta EvacuacionesFICCT, incluido EvacuacionesFICCT_Data y UnityPlayer.dll.
+
+SCRIPTS IMPORTANTES
+
+Movimiento del jugador:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\ControladorPrimeraPersona.cs
+
+Puertas e interacción:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\PuertaFICCT.cs
+
+Límites del escenario:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\LimiteEscenario.cs
+
+Control de la evacuación, botones y HUD:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\ControlesEvacuacionFICCT.cs
+
+Generación y configuración del edificio, escaleras, fuego y población:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\PoblacionFICCT.cs
+
+NPC: patrullaje, evacuación y seguimiento del jugador:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\PersonaEvacuando.cs
+
+Alarma y secuencia de propagación:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\GestorEmergencia.cs
+
+Fuego, humo y temporizador de aula:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\Fuego.cs
+
+Vida del jugador y daño por fuego/humo:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\SaludJugador.cs
+
+Botón físico de alarma:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\PulsadorAlarmaFICCT.cs
+
+Luces de alarma:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\LucesAlarma.cs
+
+Humo ambiental:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\HumoAmbiente.cs
+
+Finalización al llegar al punto de encuentro:
+C:\Users\lenovo\Desktop\EvacuacionesClase\Assets\Scripts\Emergencia\FinalizarEvacuacion.cs

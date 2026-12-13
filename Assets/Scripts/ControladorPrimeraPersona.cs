@@ -27,6 +27,9 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        // Permite que el CharacterController suba los peldaños físicos.
+        controlador.stepOffset = 0.45f;
+        controlador.slopeLimit = 50f;
     }
 
     void OnEnable()
@@ -46,6 +49,18 @@ public class ControladorPrimeraPersona : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            // El menú de escape administra la pausa y la salida del juego.
+            // Conserva el cambio de cursor como respaldo en escenas sin ese menú.
+            if (FindAnyObjectByType<ControlesEvacuacionFICCT>() == null)
+            {
+                bool liberar = Cursor.lockState == CursorLockMode.Locked;
+                Cursor.lockState = liberar ? CursorLockMode.None : CursorLockMode.Locked;
+                Cursor.visible = liberar;
+            }
+        }
+        if (Cursor.lockState != CursorLockMode.Locked) return;
         Mirar();
         Mover();
     }

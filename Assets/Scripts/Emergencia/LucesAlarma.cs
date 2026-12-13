@@ -14,23 +14,24 @@ public class LucesAlarma : MonoBehaviour
 
     void Awake()
     {
+        if (luces == null) luces = Array.Empty<Light>();
         foreach (Light luz in luces)
         {
-            luz.enabled = false;
+            if (luz != null) luz.enabled = false;
         }
     }
 
     public void Activar()
     {
         activas = true;
-        sol.intensity = intendidadSolEmergencia;
+        if (sol != null) sol.intensity = intendidadSolEmergencia;
 
         RenderSettings.ambientIntensity = intensidadCieloEmergencia;
         DynamicGI.UpdateEnvironment();
 
         foreach (Light luz in luces)
         {
-            luz.enabled = true;
+            if (luz != null) luz.enabled = true;
         }
     }
 
@@ -44,7 +45,7 @@ public class LucesAlarma : MonoBehaviour
         float latido = Mathf.PingPong(Time.time * velocidad, 1f);
         foreach (Light luz in luces)
         {
-            luz.intensity = latido * intensidadMaxima;
+            if (luz != null) luz.intensity = latido * intensidadMaxima;
         }
     }
 }
