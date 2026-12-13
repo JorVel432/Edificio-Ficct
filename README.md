@@ -1,4 +1,6 @@
-# Simulacro de evacuación FICCT
+# Edificio-Ficct
+
+## Simulacro de evacuación FICCT
 
 Proyecto de Unity para recorrer un edificio universitario y practicar una evacuación durante un incendio. Incluye aulas y laboratorio, navegación de NPC, alarma, propagación de fuego y humo, rescates y un punto de encuentro.
 
