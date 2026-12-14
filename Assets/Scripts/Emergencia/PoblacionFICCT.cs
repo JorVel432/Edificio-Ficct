@@ -11,6 +11,8 @@ public sealed class PoblacionFICCT : MonoBehaviour
     static Material materialPowerUp;
     static Material materialMesaPeinado;
     static Material materialPeinadoVerde;
+    static Material materialPeinadoImagen;
+    static Mesh mallaCuboPeinado;
     [SerializeField] PersonaEvacuando[] personas;
     [SerializeField] Transform jugador;
     [SerializeField] Texture2D texturaDecano;
@@ -276,36 +278,52 @@ public sealed class PoblacionFICCT : MonoBehaviour
         agente.stoppingDistance = 0.25f;
 
         Transform cuerpoExistente = npc.transform.Find("Cuerpo");
-        GameObject cuerpo = cuerpoExistente != null ? cuerpoExistente.gameObject : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        GameObject cuerpo = cuerpoExistente != null ? cuerpoExistente.gameObject : GameObject.CreatePrimitive(PrimitiveType.Cube);
         cuerpo.name = "Cuerpo";
         cuerpo.transform.SetParent(npc.transform, false);
-        cuerpo.transform.localPosition = new Vector3(0f, 0.9f, 0f);
-        cuerpo.transform.localScale = new Vector3(0.5f, 0.9f, 0.5f);
-        Collider colliderCuerpo = cuerpo.GetComponent<Collider>();
-        if (colliderCuerpo != null) colliderCuerpo.isTrigger = true;
+        cuerpo.transform.localPosition = new Vector3(0f, 0.82f, 0f);
+        cuerpo.transform.localScale = new Vector3(1.18f, 1.55f, 0.42f);
+        MeshFilter filtroCuerpo = cuerpo.GetComponent<MeshFilter>();
+        if (filtroCuerpo != null)
+        {
+            if (mallaCuboPeinado == null) mallaCuboPeinado = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+            if (mallaCuboPeinado != null) filtroCuerpo.sharedMesh = mallaCuboPeinado;
+        }
+        foreach (Collider collider in cuerpo.GetComponents<Collider>()) collider.enabled = false;
+        BoxCollider colliderCuerpo = cuerpo.GetComponent<BoxCollider>();
+        if (colliderCuerpo == null) colliderCuerpo = cuerpo.AddComponent<BoxCollider>();
+        colliderCuerpo.enabled = true;
+        colliderCuerpo.isTrigger = true;
         if (materialPeinadoVerde == null) materialPeinadoVerde = CrearMaterialColor(new Color(0.12f, 0.82f, 0.22f));
-        if (materialPeinadoVerde != null) cuerpo.GetComponent<Renderer>().sharedMaterial = materialPeinadoVerde;
+        if (texturaDecano != null)
+        {
+            if (materialPeinadoImagen == null)
+            {
+                materialPeinadoImagen = CrearMaterialColor(Color.white);
+                if (materialPeinadoImagen != null)
+                {
+                    if (materialPeinadoImagen.HasProperty("_BaseMap")) materialPeinadoImagen.SetTexture("_BaseMap", texturaDecano);
+                    if (materialPeinadoImagen.HasProperty("_MainTex")) materialPeinadoImagen.SetTexture("_MainTex", texturaDecano);
+                }
+            }
+            if (materialPeinadoImagen != null) cuerpo.GetComponent<Renderer>().sharedMaterial = materialPeinadoImagen;
+        }
+        else if (materialPeinadoVerde != null) cuerpo.GetComponent<Renderer>().sharedMaterial = materialPeinadoVerde;
 
         Transform retratoExistente = npc.transform.Find("Cara_Decano_Textura");
         if (retratoExistente == null) retratoExistente = npc.transform.Find("Textura_Decano");
-        GameObject retrato = retratoExistente != null ? retratoExistente.gameObject : GameObject.CreatePrimitive(PrimitiveType.Quad);
-        retrato.name = "Cara_Decano_Textura";
-        retrato.transform.SetParent(npc.transform, false);
-        retrato.transform.localPosition = new Vector3(0f, 1.48f, 0.255f);
-        retrato.transform.localScale = new Vector3(0.36f, 0.46f, 1f);
-        Collider colliderRetrato = retrato.GetComponent<Collider>();
-        if (colliderRetrato != null) Destroy(colliderRetrato);
-        if (texturaDecano != null)
-        {
-            Material materialRetrato = CrearMaterialColor(Color.white);
-            if (materialRetrato != null)
-            {
-                if (materialRetrato.HasProperty("_BaseMap")) materialRetrato.SetTexture("_BaseMap", texturaDecano);
-                if (materialRetrato.HasProperty("_MainTex")) materialRetrato.SetTexture("_MainTex", texturaDecano);
-                retrato.GetComponent<Renderer>().sharedMaterial = materialRetrato;
-            }
-        }
-        else retrato.SetActive(false);
+        if (retratoExistente != null) retratoExistente.gameObject.SetActive(false);
+
+        // Un zócalo verde fino conserva una identificación rápida sin tapar la foto.
+        Transform indicadorExistente = npc.transform.Find("Identificador_Verde_Peinado");
+        GameObject indicador = indicadorExistente != null ? indicadorExistente.gameObject : GameObject.CreatePrimitive(PrimitiveType.Cube);
+        indicador.name = "Identificador_Verde_Peinado";
+        indicador.transform.SetParent(npc.transform, false);
+        indicador.transform.localPosition = new Vector3(0f, 0.025f, 0f);
+        indicador.transform.localScale = new Vector3(1.28f, 0.05f, 0.5f);
+        Collider colliderIndicador = indicador.GetComponent<Collider>();
+        if (colliderIndicador != null) colliderIndicador.isTrigger = true;
+        if (materialPeinadoVerde != null) indicador.GetComponent<Renderer>().sharedMaterial = materialPeinadoVerde;
 
         PersonaEvacuando persona = npc.GetComponent<PersonaEvacuando>();
         if (persona == null) persona = npc.AddComponent<PersonaEvacuando>();

@@ -27,6 +27,13 @@ Proyecto de Unity para recorrer un edificio universitario y practicar una evacua
 
 El objetivo es evacuar a las personas y llegar con ellas al patio, marcado como punto de encuentro. El juego muestra el resultado y el puntaje al completar la evacuación.
 
+## Links
+
+- [Descargar el juego para Windows (.exe)](https://drive.google.com/file/d/1DbFrQDn5Uf8UHJUFAYOMB1W8NLXtGPxL/view?usp=sharing)
+- [Ver el video de prueba](https://drive.google.com/file/d/1ZVujRP_teD67P94FnLS0KUrchnYvZkM7/view?usp=sharing)
+
+Para ejecutar el juego, conserva juntos el `.exe`, la carpeta `_Data` y los archivos `.dll` incluidos en la build.
+
 ## Estructura principal
 
 - Escena: `Assets/Scenes/Escenario.unity`
